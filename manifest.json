@@ -1,15 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.clipboard",
-  "name": "Clipboard",
+  "id": "vadose.clipboard",
+  "name": "Clipboard with Clear",
   "version": "1.0.0",
-  "author": "Omarchy",
-  "description": "A clipboard manager to view and paste history",
+  "author": "vadose",
+  "description": "Omarchy's clipboard history with a command that clears it.",
   "kinds": [
     "overlay"
   ],
   "keepLoaded": true,
   "entryPoints": {
     "overlay": "Clipboard.qml"
-  }
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.clipboard"
+  },
+  "license": "MIT"
 }

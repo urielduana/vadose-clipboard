@@ -248,6 +248,26 @@ Item {
     Qt.callLater(function() { keyCatcher.forceActiveFocus() })
   }
 
+  // CLEAR: empties the history, its pictures and what is copied right now, for
+  // the button in the pill's home panel. The panel asks before calling it.
+  function clearEverything() {
+    if (!root.historyLoaded) return false
+    var previous = root.history
+    root.persistableEntry = null
+    root.history = ClipboardHistory.clearHistory()
+    root.pruneRemovedImages(previous, root.history)
+    root.saveHistory()
+    root.selectedIndex = 0
+    root.clearConfirmOpen = false
+    if (root.opened) root.rebuildDisplay()
+    Quickshell.execDetached(["wl-copy", "--clear"])
+    return true
+  }
+  ShellIpc {
+    target: "vadose.clipboard"
+    function clear(): string { return root.clearEverything() ? "ok" : "not ready" }
+  }
+
   function removeDisplayIndex(index) {
     if (index < 0 || index >= displayModel.count) return
 
